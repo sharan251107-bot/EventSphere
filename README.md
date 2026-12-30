@@ -40,12 +40,12 @@ https://eventsphere-3-x637.onrender.com/
 
 1. Clone the repository:
 
-git clone https://github.com/sharan251107-bot/EventSphere.git
+  git clone https://github.com/sharan251107-bot/EventSphere.git
 
 
 2. Navigate to the project folder:
 
-
+```bash
 cd EventSphere
 ```
 
@@ -58,15 +58,15 @@ npm install
 4. Create a `.env` file and configure:
 
 ```env
-MONGO_URI=your_mongodb_connection_string
+MONGO_URI=mongodb+srv://EventSphereuser:1234@cluster0.ts2aq5d.mongodb.net/EventSphere?retryWrites=true&w=majority
 PORT=5000
 ```
 
 5. Start the server:
 
-
+```bash
 npm start
-
+```
 
 ## Future Enhancements
 
