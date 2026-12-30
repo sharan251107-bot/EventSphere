@@ -10,9 +10,9 @@ EventSphere/
    ├── .gitignore
    
    ├── models/
-   │  
+     
          ├── event.js
-   │  
+    
          └── registration.js
    
    └── public/
