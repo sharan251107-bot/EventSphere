@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventSphere | Event Management</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Arial,sans-serif;background:#fff8fc;color:#29233b;line-height:1.6}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(100deg,#35106c,#7431c5,#df438f);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;color:white}
+.logo{font-size:25px;font-weight:bold;color:white;text-decoration:none}
+.logo span{color:#ffd27a}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;padding:7px 10px;border-radius:20px;font-size:13px}
+nav a:hover{background:#ffffff35}
+.container{width:90%;max-width:1150px;margin:auto}
+section{padding:60px 0}
+.hero{min-height:480px;display:flex;align-items:center;color:white;background:linear-gradient(100deg,#23094be8,#6c25a8a8),url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=80') center/cover}
+.hero-content{max-width:650px;padding:65px 0}
+.eyebrow{display:inline-block;background:#ffffff30;padding:7px 14px;border-radius:20px;margin-bottom:15px;font-size:13px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.12;margin-bottom:18px}
+.hero p{max-width:570px;margin-bottom:24px;color:#f5eaff}
+.btn{display:inline-block;border:0;border-radius:8px;padding:11px 18px;background:linear-gradient(110deg,#7138e8,#e43d91);color:white;text-decoration:none;font-weight:bold;cursor:pointer;font-size:13px}
+.btn:hover{opacity:.88;transform:translateY(-2px)}
+.btn.light{background:white;color:#5720a4;margin-left:8px}
+.btn.edit{background:#087fba}
+.btn.delete{background:#d62839}
+.btn.cancel{background:#777}
+.section-head{text-align:center;margin-bottom:30px}
+.section-head h2{font-size:32px;color:#5121a2}
+.section-head p{color:#716a7e;font-size:14px}
+.section-head:after{content:"";display:block;width:60px;height:4px;background:linear-gradient(90deg,#7138e8,#ec4899);margin:12px auto;border-radius:5px}
+.stats{background:linear-gradient(100deg,#351078,#7432d5,#e43d91);color:white;padding:25px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;text-align:center}
+.stats strong{font-size:28px;display:block}
+.stats span{font-size:12px;color:#ffe5f4}
+.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.event-card,.category,.panel,.stat-card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 10px 28px #51218a16;border:1px solid #eee5f8}
+.event-card img{width:100%;height:185px;object-fit:cover;display:block}
+.event-info{padding:17px}
+.tag{display:inline-block;background:#f2e8ff;color:#7026ae;border-radius:20px;padding:4px 10px;font-size:11px;font-weight:bold}
+.event-info h3{margin:8px 0 5px;color:#35106c}
+.event-info p{font-size:13px;color:#716a7e;margin:4px 0}
+.event-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.price{font-weight:bold;color:#d63387}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.category{text-align:center;padding:22px 12px}
+.category .emoji{font-size:32px}
+.category h3{font-size:14px;margin-top:8px;color:#5121a2}
+.category:nth-child(4n+1){border-bottom:4px solid #8b5cf6}
+.category:nth-child(4n+2){border-bottom:4px solid #ec4899}
+.category:nth-child(4n+3){border-bottom:4px solid #f59e0b}
+.category:nth-child(4n){border-bottom:4px solid #06b6d4}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.about-grid img{width:100%;height:320px;object-fit:cover;border-radius:16px}
+.about-grid h2{font-size:30px;color:#5121a2;margin-bottom:12px}
+.about-grid p{color:#716a7e;margin-bottom:12px;font-size:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:bold;color:#6425a8}
+input,select,textarea{width:100%;padding:11px;margin:6px 0 13px;border:1px solid #dfd1f2;border-radius:8px;font:14px Arial;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #e9c9f7;border-color:#a44bd1}
+textarea{min-height:85px;resize:vertical}
+.panel{padding:22px;max-width:850px;margin:auto}
+.notice{padding:11px 14px;border-radius:8px;margin:12px 0;font-size:13px;background:#f0eaff;color:#5121a2}
+.success{background:#e4f8ec;color:#17633b}
+.error{background:#fff0f1;color:#a11b35}
+.table-wrap{overflow-x:auto;background:white;border-radius:12px;box-shadow:0 8px 25px #51218a12}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:11px;text-align:left;border-bottom:1px solid #eee;font-size:13px}
+th{background:#5720ad;color:white}
+tr:nth-child(even){background:#fcf8ff}
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.stat-card{padding:18px;border-bottom:4px solid #8b5cf6}
+.stat-card:nth-child(2){border-color:#ec4899}
+.stat-card:nth-child(3){border-color:#06b6d4}
+.stat-card:nth-child(4){border-color:#f59e0b}
+.stat-card strong{display:block;font-size:27px;color:#6425bd}
+.stat-card span{font-size:12px;color:#716a7e}
+.pass{max-width:500px;margin:20px auto;padding:25px;text-align:center;border:2px dashed #8b5cf6;border-radius:15px;background:#fbf7ff}
+.pass h2{color:#6425bd}
+.pass h1{font-size:30px;color:#d63387;margin:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.small{font-size:11px;color:#716a7e}
+.hidden{display:none!important}
+.edit-panel{margin:20px auto;max-width:850px;border:2px solid #8b5cf6}
+footer{background:#211044;color:#e8dcf8;text-align:center;padding:32px 5%;font-size:13px}
+footer strong{font-size:21px;display:block;color:white}
+section:nth-of-type(even){background:linear-gradient(130deg,#f4edff,#fff0f7)}
+@media(max-width:850px){.event-grid{grid-template-columns:repeat(2,1fr)}.category-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){header{display:block}nav{margin-top:10px}nav a{font-size:11px;padding:6px}.event-grid,.about-grid,.form-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}section{padding:42px 0}.hero{min-height:430px}.hero h1{font-size:40px}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="#home">Event<span>Sphere.</span></a>
+<nav>
+<a href="#home">Home</a><a href="#events">Events</a><a href="#categories">Categories</a>
+<a href="#about">About</a><a href="#register">Register</a><a href="#login">Organiser</a>
+<a href="#dashboard">Dashboard</a><a href="#checkin">Check-in</a><a href="#attendance">Attendance</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="container"><div class="hero-content">
+<span class="eyebrow">MAKE EVERY MOMENT COUNT</span>
+<h1>Discover Events.<br>Make Memories.</h1>
+<p>Find exciting workshops, technology conferences, music festivals and campus events. Book your place and be part of something memorable.</p>
+<a class="btn" href="#events">Explore Events</a><a class="btn light" href="#about">Learn More</a>
+</div></div>
+</section>
+
+<div class="stats"><div class="container stats-grid">
+<div><strong id="eventCount">0</strong><span>Events hosted</span></div>
+<div><strong>2K+</strong><span>Happy participants</span></div>
+<div><strong>15+</strong><span>Event partners</span></div>
+<div><strong>100%</strong><span>Memorable moments</span></div>
+</div></div>
+
+<section id="events"><div class="container">
+<div class="section-head"><h2>Explore Upcoming Events</h2><p>Choose an event and reserve your place today.</p></div>
+<div class="event-grid" id="eventList"></div>
+</div></section>
+
+<section id="categories"><div class="container">
+<div class="section-head"><h2>Browse by Category</h2><p>There is something exciting for everyone.</p></div>
+<div class="category-grid">
+<div class="category"><div class="emoji">💻</div><h3>Technology</h3></div>
+<div class="category"><div class="emoji">🎵</div><h3>Music & Concerts</h3></div>
+<div class="category"><div class="emoji">🎨</div><h3>Arts & Culture</h3></div>
+<div class="category"><div class="emoji">🏆</div><h3>Sports & Games</h3></div>
+<div class="category"><div class="emoji">📚</div><h3>Education</h3></div>
+<div class="category"><div class="emoji">🚀</div><h3>Innovation</h3></div>
+<div class="category"><div class="emoji">🍴</div><h3>Food Festivals</h3></div>
+<div class="category"><div class="emoji">🤝</div><h3>Networking</h3></div>
+</div></div></section>
+
+<section id="about"><div class="container about-grid">
+<img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80" alt="People at an event">
+<div><span class="tag">ABOUT EVENTSPHERE</span><h2>Events bring people together.</h2>
+<p>EventSphere is an event registration and management platform designed to make event discovery, registration and attendance simple.</p>
+<p>Participants can explore events and register online. Organisers can publish events, monitor registrations and review attendance.</p>
+<a class="btn" href="#register">Join an Event</a></div>
+</div></section>
+
+<section id="register"><div class="container">
+<div class="section-head"><h2>Participant Registration</h2><p>Complete the form to reserve your event seat.</p></div>
+<div class="panel">
+<form id="registrationForm">
+<div class="form-grid">
+<div><label>Full Name</label><input type="text" id="fullName" required placeholder="Enter your name"></div>
+<div><label>Email Address</label><input type="email" id="email" required placeholder="Enter your email"></div>
+<div><label>Phone Number</label><input type="tel" id="phone" pattern="[0-9]{10}" required placeholder="10 digit phone number"></div>
+<div><label>Select Event</label><select id="selectedEvent" required><option value="">Choose an event</option></select></div>
+</div>
+<button class="btn" type="submit">Confirm Registration</button>
+</form>
+<div id="registrationMessage"></div><div id="registrationPass"></div>
+</div></div></section>
+
+<section id="login"><div class="container">
+<div class="section-head"><h2>Organiser Login</h2><p>Demo login interface for the project.</p></div>
+<div class="panel" style="max-width:480px">
+<form id="loginForm">
+<label>Email</label><input type="email" id="loginEmail" placeholder="organiser@example.com" required>
+<label>Password</label><input type="password" id="loginPassword" placeholder="Enter password" required>
+<button class="btn" type="submit">Login</button>
+</form>
+<div id="loginMessage" class="notice">Demo login: use organiser@example.com and password 1234.</div>
+</div></div></section>
+
+<section id="dashboard"><div class="container">
+<div class="section-head"><h2>Organiser Dashboard</h2><p>Quick overview of event activity.</p></div>
+<div class="dashboard-grid">
+<div class="stat-card"><strong id="dashEvents">0</strong><span>Total Events</span></div>
+<div class="stat-card"><strong id="dashRegistrations">0</strong><span>Registrations</span></div>
+<div class="stat-card"><strong id="dashAttendance">0</strong><span>Attended</span></div>
+<div class="stat-card"><strong id="dashPending">0</strong><span>Pending Check-in</span></div>
+</div>
+<div class="panel"><h3>Quick Links</h3><div class="actions">
+<a class="btn" href="#create">Create Event</a><a class="btn" href="#manage">Manage Events</a>
+<a class="btn" href="#registrations">View Registrations</a><a class="btn" href="#attendance">Attendance Report</a>
+</div></div>
+</div></section>
+
+<section id="create"><div class="container">
+<div class="section-head"><h2>Create a New Event</h2><p>Publish an event for participants to discover.</p></div>
+<div class="panel"><form id="createEventForm">
+<div class="form-grid">
+<div><label>Event Title</label><input id="newTitle" required placeholder="Event name"></div>
+<div><label>Event Date</label><input type="date" id="newDate" required></div>
+<div><label>Venue</label><input id="newVenue" required placeholder="Event venue"></div>
+<div><label>Capacity</label><input type="number" id="newCapacity" min="1" required placeholder="Number of seats"></div>
+</div>
+<label>Description</label><textarea id="newDescription" placeholder="Write a short description"></textarea>
+<button class="btn" type="submit">Publish Event</button>
+</form><div id="createMessage"></div></div>
+</div></section>
+
+<section id="manage"><div class="container">
+<div class="section-head"><h2>Manage Events</h2><p>Edit, update or delete your events.</p></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Capacity</th><th>Actions</th></tr></thead>
+<tbody id="manageEventRows"></tbody>
+</table>
+</div>
+
+<div id="editEventPanel" class="panel edit-panel hidden">
+<h2 style="color:#5121a2;margin-bottom:15px">Edit Event Details</h2>
+<form id="editEventForm">
+<input type="hidden" id="editEventId">
+<div class="form-grid">
+<div><label>Event Title</label><input id="editTitle" required></div>
+<div><label>Event Date</label><input type="date" id="editDate" required></div>
+<div><label>Venue</label><input id="editVenue" required></div>
+<div><label>Capacity</label><input type="number" id="editCapacity" min="1" required></div>
+</div>
+<label>Description</label>
+<textarea id="editDescription"></textarea>
+<div class="actions">
+<button class="btn" type="submit">Update Event</button>
+<button class="btn cancel" type="button" id="cancelEdit">Cancel</button>
+</div>
+</form>
+<div id="editMessage"></div>
+</div>
+</div></section>
+
+<section id="registrations"><div class="container">
+<div class="section-head"><h2>Participant Registrations</h2><p>Review participant registration details.</p></div>
+<div class="actions"><button class="btn" id="exportRegistrations">Export Registrations CSV</button></div>
+<div class="table-wrap"><table><thead><tr><th>Registration ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Event</th></tr></thead><tbody id="registrationRows"></tbody></table></div>
+</div></section>
+
+<section id="checkin"><div class="container">
+<div class="section-head"><h2>Volunteer Check-in</h2><p>Verify the participant's registration pass.</p></div>
+<div class="panel" style="max-width:500px"><form id="checkinForm">
+<label>Registration ID</label><input id="checkinId" placeholder="Example: ES1001" required>
+<button class="btn" type="submit">Verify & Mark Attendance</button>
+</form><div id="checkinMessage"></div></div>
+</div></section>
+
+<section id="verify"><div class="container">
+<div class="section-head"><h2>Verify Registration Pass</h2><p>Manual registration ID lookup.</p></div>
+<div class="panel" style="max-width:500px"><form id="verifyForm">
+<label>Registration ID</label><input id="verifyId" placeholder="Enter registration ID" required>
+<button class="btn" type="submit">Verify Pass</button>
+</form><div id="verifyMessage"></div></div>
+</div></section>
+
+<section id="attendance"><div class="container">
+<div class="section-head"><h2>Attendance Report</h2><p>Participants whose passes have been verified.</p></div>
+<div class="actions"><button class="btn" id="exportAttendance">Export Attendance CSV</button></div>
+<div class="table-wrap"><table><thead><tr><th>Registration ID</th><th>Name</th><th>Event</th><th>Check-in Time</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+</div></section>
+
+<section id="admin"><div class="container">
+<div class="section-head"><h2>Administrator Panel</h2><p>Manage platform information from one place.</p></div>
+<div class="category-grid">
+<div class="category"><div class="emoji">📅</div><h3>Event Management</h3><a href="#manage" class="btn">Manage Events</a></div>
+<div class="category"><div class="emoji">👥</div><h3>Participants</h3><a href="#registrations" class="btn">View Registrations</a></div>
+<div class="category"><div class="emoji">✅</div><h3>Attendance</h3><a href="#attendance" class="btn">View Attendance</a></div>
+<div class="category"><div class="emoji">📊</div><h3>Dashboard</h3><a href="#dashboard" class="btn">Open Dashboard</a></div>
+</div>
+<p class="small" style="text-align:center;margin-top:18px">Demo project only. Real organiser authentication and secure backend access should be added before production use.</p>
+</div></section>
+
+<footer><strong>EventSphere.</strong>Discover events. Connect with people. Create memories.<br><br>© 2027 EventSphere | Event Registration and Management Platform</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+let events=[];
+let registrations=[];
+
+function showMessage(elementId,message,type="notice"){
+const element=document.getElementById(elementId);
+if(!element)return;
+element.textContent=message;
+element.className="notice "+type;
+}
+
+function updateDashboard(){
+const attended=registrations.filter(person=>person.checkedIn).length;
+document.getElementById("eventCount").textContent=events.length;
+document.getElementById("dashEvents").textContent=events.length;
+document.getElementById("dashRegistrations").textContent=registrations.length;
+document.getElementById("dashAttendance").textContent=attended;
+document.getElementById("dashPending").textContent=registrations.length-attended;
+}
+
+function showTables(){
+updateDashboard();
+
+const registrationRows=document.getElementById("registrationRows");
+const attendanceRows=document.getElementById("attendanceRows");
+const manageEventRows=document.getElementById("manageEventRows");
+
+registrationRows.innerHTML=registrations.map(person=>`
+<tr>
+<td>${person.registrationId}</td>
+<td>${person.name}</td>
+<td>${person.email}</td>
+<td>${person.phone}</td>
+<td>${person.event?.title||"Event"}</td>
+</tr>`).join("");
+
+const checkedInPeople=registrations.filter(person=>person.checkedIn);
+attendanceRows.innerHTML=checkedInPeople.map(person=>`
+<tr>
+<td>${person.registrationId}</td>
+<td>${person.name}</td>
+<td>${person.event?.title||"Event"}</td>
+<td>${person.checkedInAt?new Date(person.checkedInAt).toLocaleString():"Checked in"}</td>
+</tr>`).join("");
+
+manageEventRows.innerHTML=events.map(event=>`
+<tr>
+<td>${event.title}</td>
+<td>${new Date(event.date).toLocaleDateString()}</td>
+<td>${event.venue||"Not specified"}</td>
+<td>${event.capacity||0}</td>
+<td>
+<button class="btn edit edit-event" data-id="${event._id}">Edit</button>
+<button class="btn delete delete-event" data-id="${event._id}">Delete</button>
+</td>
+</tr>`).join("");
+
+if(events.length===0){
+manageEventRows.innerHTML='<tr><td colspan="5">No events available.</td></tr>';
+}
+}
+
+async function loadEvents(){
+try{
+const response=await fetch("/api/events");
+if(!response.ok)throw new Error("Could not load events");
+events=await response.json();
+
+const select=document.getElementById("selectedEvent");
+const eventList=document.getElementById("eventList");
+select.innerHTML='<option value="">Choose an event</option>';
+eventList.innerHTML="";
+
+events.forEach(event=>{
+const option=document.createElement("option");
+option.value=event._id;
+option.textContent=event.title;
+select.appendChild(option);
+
+const card=document.createElement("article");
+card.className="event-card";
+
+const image=document.createElement("img");
+image.src=event.imageUrl||"https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80";
+image.alt="Event";
+
+const info=document.createElement("div");
+info.className="event-info";
+
+const tag=document.createElement("span");
+tag.className="tag";
+tag.textContent=event.category||"Event";
+
+const title=document.createElement("h3");
+title.textContent=event.title;
+
+const date=document.createElement("p");
+date.textContent="📅 "+new Date(event.date).toLocaleDateString();
+
+const venue=document.createElement("p");
+venue.textContent="📍 "+(event.venue||"Venue not specified");
+
+const capacity=document.createElement("p");
+capacity.textContent="👥 Capacity: "+(event.capacity||"Not specified");
+
+const bottom=document.createElement("div");
+bottom.className="event-bottom";
+
+const price=document.createElement("span");
+price.className="price";
+price.textContent="Event";
+
+const button=document.createElement("button");
+button.className="btn choose-event";
+button.textContent="Register";
+button.dataset.eventId=event._id;
+
+bottom.append(price,button);
+info.append(tag,title,date,venue,capacity,bottom);
+card.append(image,info);
+eventList.appendChild(card);
+});
+
+if(events.length===0)eventList.innerHTML="<p>No events available yet.</p>";
+showTables();
+
+}catch(error){
+console.error(error);
+showMessage("createMessage",error.message,"error");
+}
+}
+
+async function loadRegistrations(){
+try{
+const response=await fetch("/api/registrations");
+if(!response.ok)throw new Error("Could not load registrations");
+registrations=await response.json();
+showTables();
+}catch(error){
+console.error(error);
+}
+}
+
+// Register button on event cards
+document.getElementById("eventList").addEventListener("click",function(event){
+const button=event.target.closest(".choose-event");
+if(!button)return;
+document.getElementById("selectedEvent").value=button.dataset.eventId;
+document.getElementById("register").scrollIntoView({behavior:"smooth"});
+});
+
+// Participant registration
+document.getElementById("registrationForm").addEventListener("submit",async function(event){
+event.preventDefault();
+
+const person={
+name:document.getElementById("fullName").value.trim(),
+email:document.getElementById("email").value.trim(),
+phone:document.getElementById("phone").value.trim(),
+event:document.getElementById("selectedEvent").value
+};
+
+try{
+const response=await fetch("/api/registrations",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(person)
+});
+const result=await response.json();
+if(!response.ok)throw new Error(result.message||"Registration failed");
+
+const registration=result.registration;
+showMessage("registrationMessage","Registration completed successfully!","success");
+
+document.getElementById("registrationPass").innerHTML=`
+<div class="pass">
+<h2>EventSphere Entry Pass</h2>
+<p>Registration ID</p>
+<h1>${registration.registrationId}</h1>
+<p><b>${registration.name}</b></p>
+<p>${person.email}</p>
+<div id="passQRCode" style="display:flex;justify-content:center;margin:18px auto;"></div>
+<p class="small">Show this QR code at event check-in.</p>
+</div>`;
+
+if(typeof QRCode!=="undefined"){
+new QRCode(document.getElementById("passQRCode"),{
+text:registration.registrationId,width:150,height:150
+});
+}
+this.reset();
+await loadRegistrations();
+}catch(error){
+showMessage("registrationMessage",error.message,"error");
+}
+});
+
+// Demo organiser login
+document.getElementById("loginForm").addEventListener("submit",function(event){
+event.preventDefault();
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+if(email==="organiser@example.com"&&password==="1234"){
+showMessage("loginMessage","Login successful!","success");
+}else{
+showMessage("loginMessage","Incorrect login details.","error");
+}
+});
+
+// Create event
+document.getElementById("createEventForm").addEventListener("submit",async function(event){
+event.preventDefault();
+
+const newEvent={
+title:document.getElementById("newTitle").value.trim(),
+date:document.getElementById("newDate").value,
+venue:document.getElementById("newVenue").value.trim(),
+capacity:Number(document.getElementById("newCapacity").value),
+description:document.getElementById("newDescription").value.trim()
+};
+
+try{
+const response=await fetch("/api/events",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(newEvent)
+});
+const result=await response.json();
+if(!response.ok)throw new Error(result.message||"Event creation failed");
+showMessage("createMessage","Event created successfully!","success");
+this.reset();
+await loadEvents();
+}catch(error){
+showMessage("createMessage",error.message,"error");
+}
+});
+
+// EDIT EVENT: Fill form when Edit button is clicked
+document.getElementById("manageEventRows").addEventListener("click",function(event){
+const editButton=event.target.closest(".edit-event");
+const deleteButton=event.target.closest(".delete-event");
+
+if(editButton){
+const selectedEvent=events.find(item=>item._id===editButton.dataset.id);
+if(!selectedEvent)return;
+
+document.getElementById("editEventId").value=selectedEvent._id;
+document.getElementById("editTitle").value=selectedEvent.title||"";
+document.getElementById("editDate").value=String(selectedEvent.date).slice(0,10);
+document.getElementById("editVenue").value=selectedEvent.venue||"";
+document.getElementById("editCapacity").value=selectedEvent.capacity||1;
+document.getElementById("editDescription").value=selectedEvent.description||"";
+
+document.getElementById("editMessage").textContent="";
+document.getElementById("editEventPanel").classList.remove("hidden");
+document.getElementById("editEventPanel").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+if(deleteButton){
+deleteEvent(deleteButton.dataset.id);
+}
+});
+
+// UPDATE EVENT in MongoDB
+document.getElementById("editEventForm").addEventListener("submit",async function(event){
+event.preventDefault();
+
+const id=document.getElementById("editEventId").value;
+
+const updatedEvent={
+title:document.getElementById("editTitle").value.trim(),
+date:document.getElementById("editDate").value,
+venue:document.getElementById("editVenue").value.trim(),
+capacity:Number(document.getElementById("editCapacity").value),
+description:document.getElementById("editDescription").value.trim()
+};
+
+try{
+const response=await fetch("/api/events/"+id,{
+method:"PUT",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(updatedEvent)
+});
+
+const result=await response.json();
+if(!response.ok)throw new Error(result.message||"Could not update event");
+
+showMessage("editMessage","Event updated successfully!","success");
+await loadEvents();
+
+document.getElementById("editEventPanel").classList.add("hidden");
+this.reset();
+
+}catch(error){
+showMessage("editMessage",error.message,"error");
+}
+});
+
+// DELETE EVENT from MongoDB
+async function deleteEvent(id){
+const selectedEvent=events.find(item=>item._id===id);
+if(!selectedEvent)return;
+
+if(!confirm("Are you sure you want to delete "+selectedEvent.title+"?"))return;
+
+try{
+const response=await fetch("/api/events/"+id,{method:"DELETE"});
+const result=await response.json();
+if(!response.ok)throw new Error(result.message||"Could not delete event");
+
+alert("Event deleted successfully!");
+document.getElementById("editEventPanel").classList.add("hidden");
+await loadEvents();
+await loadRegistrations();
+}catch(error){
+alert(error.message);
+}
+}
+
+// Cancel edit
+document.getElementById("cancelEdit").addEventListener("click",function(){
+document.getElementById("editEventForm").reset();
+document.getElementById("editEventPanel").classList.add("hidden");
+});
+
+// Attendance check-in
+document.getElementById("checkinForm").addEventListener("submit",async function(event){
+event.preventDefault();
+const registrationId=document.getElementById("checkinId").value.trim();
+
+try{
+const response=await fetch("/api/checkin",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({registrationId})
+});
+const result=await response.json();
+if(!response.ok)throw new Error(result.message||"Check-in failed");
+
+showMessage("checkinMessage","Attendance marked successfully!","success");
+await loadRegistrations();
+this.reset();
+}catch(error){
+showMessage("checkinMessage",error.message,"error");
+}
+});
+
+// Verify registration pass
+document.getElementById("verifyForm").addEventListener("submit",function(event){
+event.preventDefault();
+const id=document.getElementById("verifyId").value.trim();
+const person=registrations.find(item=>item.registrationId===id);
+
+if(person){
+showMessage("verifyMessage","Valid pass! Name: "+person.name+" | Event: "+(person.event?.title||"Event"),"success");
+}else{
+showMessage("verifyMessage","Invalid registration ID.","error");
+}
+});
+
+// CSV download
+function downloadCSV(fileName,rows){
+const csv=rows.map(row=>row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+const file=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+const url=URL.createObjectURL(file);
+const link=document.createElement("a");
+link.href=url;
+link.download=fileName;
+document.body.appendChild(link);
+link.click();
+link.remove();
+URL.revokeObjectURL(url);
+}
+
+document.getElementById("exportRegistrations").addEventListener("click",function(){
+const rows=[["Registration ID","Name","Email","Phone","Event"]];
+registrations.forEach(person=>{
+rows.push([person.registrationId,person.name,person.email,person.phone,person.event?.title||"Event"]);
+});
+downloadCSV("EventSphere-Registrations.csv",rows);
+});
+
+document.getElementById("exportAttendance").addEventListener("click",function(){
+const rows=[["Registration ID","Name","Event","Check-in Time"]];
+registrations.filter(person=>person.checkedIn).forEach(person=>{
+rows.push([person.registrationId,person.name,person.event?.title||"Event",person.checkedInAt?new Date(person.checkedInAt).toLocaleString():"Checked in"]);
+});
+downloadCSV("EventSphere-Attendance.csv",rows);
+});
+
+// Start application
+async function startApp(){
+await loadEvents();
+await loadRegistrations();
+}
+startApp();
+</script>
+</body>
+</html>
