@@ -3,18 +3,12 @@ EventSphere is an Event Management System developed using HTML, CSS, JavaScript,
 # Project Structure
 EventSphere/
 
-   ├── server.js
-   
-   ├── package.json
-   
-   ├── .gitignore
-   
-   ├── models/
-     
-         ├── event.js
-    
-         └── registration.js
-   
-   └── public/
-         
-         └── index.html
+
+    ├── server.js
+    ├── package.json
+    ├── .gitignore
+    ├── models/
+    │       ├── event.js
+    │       └── registration.js
+    └── public/
+            └── index.html
