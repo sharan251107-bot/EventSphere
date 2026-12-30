@@ -10,8 +10,11 @@ EventSphere/
    ├── .gitignore
    
    ├── models/
-   │   ├── event.js
-   │   └── registration.js
+   │  
+         ├── event.js
+   │  
+         └── registration.js
    
    └── public/
-        └── index.html
+         
+         └── index.html
