@@ -11,7 +11,9 @@ EventSphere
     │       ├── event.js
     │       └── registration.js
     └── public/
-            └── index.html
+            |__ index.html
+            |__ style.css
+            |__ script.js
 
 # EventSphere
 https://eventsphere-3-x637.onrender.com/
